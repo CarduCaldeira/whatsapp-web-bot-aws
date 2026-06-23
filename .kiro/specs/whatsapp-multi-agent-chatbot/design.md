@@ -108,7 +108,7 @@ sequenceDiagram
     ORCH->>EB: UPSERT schedule nome=conversation_id delay=30min
     ORCH->>SM: GetSecretValue TWILIO_ACCOUNT_SID e TWILIO_AUTH_TOKEN
     ORCH->>TWILIO: POST /2010-04-01/Accounts/{AccountSid}/Messages.json
-    TWILIO-->>ORCH: {sid: "SM..."}
+    TWILIO-->>ORCH: sid SM...
 ```
 
 ### Healthcheck do Webhook da Twilio
@@ -305,9 +305,9 @@ flowchart TD
     CLEAN_BUFFER[Apagar STATE + MSG#...<br/>e liberar LOCK]
     LOAD_CTX[Carregar ConversationContext do DynamoDB]
     LOAD_CFG[Carregar AgentConfigs do DynamoDB]
-    CHECK_SESSION{session_status<br/>= "closed"?}
-    REINIT[Reinicializar ConversationContext<br/>session_status = "active"]
-    LLM_CLASS[Classificar intenção via<br/>Bedrock Haiku + persona_descriptions]
+    CHECK_SESSION{session_status<br/>igual closed?}
+    REINIT[Reinicializar ConversationContext<br/>session_status igual active]
+    LLM_CLASS[Classificar intencao via<br/>Bedrock Haiku e persona_descriptions]
     LLM_RESULT{agent_id<br/>retornado?}
     DEFAULT[Manter active_agent_id atual<br/>ou usar primeiro agente habilitado]
     FETCH_PROMPT[Buscar system prompt<br/>Bedrock Prompt Management<br/>via prompt_arn]
@@ -337,7 +337,7 @@ flowchart TD
     REINIT --> LLM_CLASS
     LLM_CLASS --> LLM_RESULT
     LLM_RESULT -->|Sim| FETCH_PROMPT
-    LLM_RESULT -->|Não / erro| DEFAULT
+    LLM_RESULT -->|Nao ou erro| DEFAULT
     DEFAULT --> FETCH_PROMPT
     FETCH_PROMPT --> INVOKE_MODEL
     INVOKE_MODEL --> PERSIST
