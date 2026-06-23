@@ -1,0 +1,13 @@
+.venv/
+.cache/
+.uv-cache/
+.npm-cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+cdk.out/
+.agents/
+.cdk/
+.codex/
+.vscode/

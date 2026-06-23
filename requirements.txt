@@ -1,0 +1,3 @@
+# Runtime dependencies are intentionally minimal.
+# Use `uv sync --group dev` for local development.
+# boto3 is available in the AWS Lambda Python runtime.

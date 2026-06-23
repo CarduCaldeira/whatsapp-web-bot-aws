@@ -1,0 +1,6 @@
+# Prefer `uv sync --group dev`.
+# This file is kept only for compatibility with tools that still read requirements files.
+aws-cdk-lib>=2.150.0,<3.0.0
+constructs>=10.0.0,<11.0.0
+pytest>=8.0.0,<9.0.0
+ruff>=0.5.0,<1.0.0

@@ -1,0 +1,6 @@
+{
+  "app": "uv run python infra/app.py",
+  "context": {
+    "project_name": "whatsapp-multi-agent-chatbot"
+  }
+}
